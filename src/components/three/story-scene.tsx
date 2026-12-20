@@ -9,15 +9,14 @@
  *   0.88–1.00  revine, camera se retrage
  */
 
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Grid, Lightformer, MeshReflectorMaterial } from "@react-three/drei";
 import { Bloom, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
 import type { MotionValue } from "motion/react";
+import { applyMelfaPose, MelfaRobot } from "./melfa-robot";
 import {
-  applyPose,
-  IndustrialRobot,
   Part,
   useRobotMaterials,
   WORKPIECE,
@@ -36,10 +35,10 @@ const polar = (yaw: number, r: number, y = 0) => new THREE.Vector3(Math.cos(yaw)
 // ── Traiectoria, pe progres ─────────────────────────────────────────────────
 const P = (o: Partial<RobotPose>): RobotPose => ({ yaw: 0.35, r: 1.35, h: 2.3, a: 2.3, j4: 0, j6: 0, g: 0, ...o });
 const READY = P({});
-const PROUD = P({ yaw: 0.15, r: 1.55, h: 2.95, a: 1.85 });
+const PROUD = P({ yaw: 0.15, r: 1.6, h: 2.65, a: 1.85 });
 const aboveA = P({ yaw: TABLE_A.yaw, r: TABLE_A.r, h: 1.5, a: Math.PI });
 const downA = { ...aboveA, h: PIECE_Y };
-const LIFT = P({ yaw: 0.1, r: 1.45, h: 2.75, a: 2.35, j6: 1.4, g: 1 });
+const LIFT = P({ yaw: 0.1, r: 1.5, h: 2.45, a: 2.35, j6: 1.4, g: 1 });
 const FACE = P({ yaw: -0.85, r: 1.75, h: 2.15, a: Math.PI / 2, j4: 0, j6: 0, g: 1 });
 const aboveB = P({ yaw: TABLE_B.yaw, r: TABLE_B.r, h: 1.5, a: Math.PI, g: 1 });
 const downB = { ...aboveB, h: PIECE_Y };
@@ -125,7 +124,7 @@ function Table({ yaw, r, mats }: { yaw: number; r: number; mats: RobotMaterials 
     <group position={polar(yaw, r)} rotation-y={yaw}>
       <Part geo={geo.body} mat={mats.graphite} line={mats.line} position={[0, (TABLE_TOP - 0.03) / 2, 0]} />
       <Part geo={geo.stripe} mat={mats.red} line={mats.lineRed} position={[0, 0.12, 0]} />
-      <Part geo={geo.top} mat={mats.alu} line={mats.line} position={[0, TABLE_TOP - 0.015, 0]} />
+      <Part geo={geo.top} mat={mats.graphite} line={mats.line} position={[0, TABLE_TOP - 0.015, 0]} />
     </group>
   );
 }
@@ -151,11 +150,12 @@ function Director({ progress, animate }: { progress: MotionValue<number>; animat
       pose.yaw += Math.sin(t * 0.6) * 0.025;
       pose.h += Math.sin(t * 0.9) * 0.02;
     }
-    applyPose(api.current, pose);
+    const loaded = Boolean(api.current.j1); // modelul se poate încă încărca
+    if (loaded) applyMelfaPose(api.current, pose);
 
     // Piesa
     const carrying = p > GRAB_P && p < RELEASE_P;
-    api.current.carried!.visible = carrying;
+    if (loaded) api.current.carried!.visible = carrying;
     pieceA.current!.visible = p <= GRAB_P;
     pieceB.current!.visible = p >= RELEASE_P;
 
@@ -193,7 +193,9 @@ function Director({ progress, animate }: { progress: MotionValue<number>; animat
 
   return (
     <>
-      <IndustrialRobot api={api} mats={mats} workpiece={<Workpiece mats={mats} />} />
+      <Suspense fallback={null}>
+        <MelfaRobot api={api} mats={mats} workpiece={<Workpiece mats={mats} />} />
+      </Suspense>
       <Table {...TABLE_A} mats={mats} />
       <Table {...TABLE_B} mats={mats} />
       <group ref={pieceA} position={polar(TABLE_A.yaw, TABLE_A.r, PIECE_Y)} rotation-y={TABLE_A.yaw}>

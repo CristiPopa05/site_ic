@@ -54,6 +54,18 @@ export function Footer() {
           <span>
             © <CurrentYear /> {site.legalName}. Toate drepturile rezervate.
           </span>
+          <span>
+            Model 3D robot: Mitsubishi Electric MELFA RV-7FRL, din{" "}
+            <a
+              href="https://github.com/MitsubishiElectric/melfa_ros2_driver"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-fg"
+            >
+              melfa_ros2_driver
+            </a>{" "}
+            (Apache-2.0)
+          </span>
           {(site.cui || site.regCom) && (
             <span className="font-mono">
               {[site.cui && `CUI ${site.cui}`, site.regCom].filter(Boolean).join(" · ")}

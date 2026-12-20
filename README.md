@@ -85,7 +85,12 @@ Pagina de start funcționează ca o poveste care avansează la scroll, inspirat�
 - **Textele de peste scenă:** sunt în [`home/robot-story.tsx`](src/components/home/robot-story.tsx). Secțiunea are 700vh, iar scena rămâne fixată pe ecran cât derulezi.
 - **Scroll fin:** [Lenis](https://lenis.darkroom.engineering), în [`smooth-scroll.tsx`](src/components/smooth-scroll.tsx).
 - **Test vizual:** în `npm run dev`, adaugă `?story=0.45` la URL ca să fixezi povestea în acel punct.
-- **Model 3D real:** dacă primim modelul CAD oficial (de exemplu un Mitsubishi RV) în format GLB, îl punem în locul pieselor procedurale. Articulațiile și animația rămân aceleași.
+- **Robotul real (branch `v4_mitsubishi`):** pe acest branch, robotul procedural e înlocuit cu un **Mitsubishi Electric MELFA RV-7FRL** real, în [`three/melfa-robot.tsx`](src/components/three/melfa-robot.tsx).
+  - *Sursa modelului:* repo-ul oficial [MitsubishiElectric/melfa_ros2_driver](https://github.com/MitsubishiElectric/melfa_ros2_driver), cu licență **Apache-2.0**.
+  - *Conversia:* fișierele STL au fost transformate într-un GLB de 200 KB, [`public/models/rv7frl.glb`](public/models/rv7frl.glb). Detaliile și licența sunt în [`public/models/NOTICE.md`](public/models/NOTICE.md).
+  - *Articulațiile:* urmează fișierul URDF oficial. IK-ul ține cont și de decalajul antebrațului RV-7FRL.
+  - *Atenție:* **nu folosi fișierele CAD de pe site-ul Mitsubishi.** Condițiile lor permit doar proiectarea tehnică, nu publicarea pe web.
+  - *Creditul:* licența Apache cere menționarea sursei, iar creditul apare în footer.
 
 ## Design
 
@@ -133,4 +138,5 @@ Secțiunea „Cum lucrăm” și textele scurte de pe carduri sunt **provizorii*
 - `main`: ramura principală
 - `v1`: prima versiune a redesign-ului
 - `v2_animatie3d`: v1 + brațul robotic 3D în hero
-- `v3`: pagina de start ca poveste 3D la scroll (lucrul curent)
+- `v3`: pagina de start ca poveste 3D la scroll, cu robot procedural (backup)
+- `v4_mitsubishi`: v3 cu robotul real Mitsubishi RV-7FRL (lucrul curent)
