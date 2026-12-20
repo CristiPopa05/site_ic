@@ -14,6 +14,8 @@ Redesign complet pentru [ic-automatizari.ro](https://www.ic-automatizari.ro/), s
 | [lucide-react](https://lucide.dev) | Iconițe |
 | [Three.js](https://threejs.org) + React Three Fiber + drei + postprocessing | Robotul industrial 3D de pe Acasă |
 | [Lenis](https://lenis.darkroom.engineering) | Scroll fin |
+| [Neon](https://neon.com) (PostgreSQL) + `@neondatabase/serverless` | Salvarea mesajelor din formularul de contact |
+| [Resend](https://resend.com) (opțional) | Email de notificare la fiecare mesaj nou |
 
 ## Pornire
 
@@ -23,6 +25,26 @@ npm run dev        # http://localhost:3000
 npm run build      # build de producție
 npm run lint
 ```
+
+## Formularul de contact și baza de date (Neon)
+
+Formularul trimite la o acțiune pe server ([`src/app/contact/actions.ts`](src/app/contact/actions.ts)), care:
+
+1. validează datele (aceleași reguli în browser și pe server, în [`src/lib/contact.ts`](src/lib/contact.ts));
+2. oprește roboții (câmp-capcană ascuns) și limitează la 3 mesaje la 10 minute de pe același IP;
+3. salvează mesajul în tabelul `contact_messages` din Neon (IP-ul se păstrează doar ca hash);
+4. dacă e configurat Resend, trimite un email de notificare, cu „Reply-To” pe adresa clientului.
+
+Configurare, o singură dată:
+
+1. În Neon: **SQL Editor** → lipești tot [`db/schema.sql`](db/schema.sql) → **Run**.
+2. Copiezi `.env.example` în `.env.local` și pui `DATABASE_URL` (Neon → **Connect**, varianta *pooled*) și un `IP_HASH_SALT` (`openssl rand -hex 32`).
+3. Opțional, pentru email: `RESEND_API_KEY`, `CONTACT_NOTIFY_TO`, `CONTACT_FROM` (expeditorul trebuie să fie pe un domeniu verificat în Resend).
+4. Repornești `npm run dev`. La hosting, aceleași variabile se pun în setările platformei.
+
+Fără `DATABASE_URL`, formularul nu salvează nimic și îi arată vizitatorului emailul și telefonul firmei.
+
+Mesajele se citesc din Neon → **Tables** → `contact_messages`. Interogări utile (mesaje noi, marcare ca răspuns, ștergere după 2 ani pentru GDPR) sunt la finalul lui `db/schema.sql`.
 
 ## Pagini
 
@@ -41,14 +63,17 @@ src/
     layout.tsx          # header, footer, fonturi, SEO de bază, lang="ro"
     template.tsx        # tranziția animată între pagini
     page.tsx            # Acasă
-    despre/ servicii/ contact/
+    despre/ servicii/
+    contact/actions.ts  # acțiunea de pe server a formularului (validare, Neon, email)
     globals.css         # culori (tema), grilă de fundal
   components/
     motion.tsx          # Reveal, Stagger, WordsReveal, Counter, TiltCard, Marquee
-    circuit-background.tsx  # fundalul animat din hero
     header.tsx footer.tsx sections.tsx contact-form.tsx logo.tsx icons.tsx
   lib/
     site.ts             # TOATE datele firmei (texte, contact, servicii, echipamente)
+    contact.ts          # regulile formularului (comune browser + server)
+    db.ts               # conexiunea la Neon
+db/schema.sql           # tabelul pentru mesajele de contact
 ```
 
 **Textele și datele de contact se schimbă doar în [`src/lib/site.ts`](src/lib/site.ts).**
@@ -126,7 +151,8 @@ Secțiunea „Cum lucrăm” și textele scurte de pe carduri sunt **provizorii*
 - [ ] Proiecte / clienți / poze reale din producție
 - [ ] Repere reale pentru timeline-ul de pe „Despre noi”
 - [ ] Confirmare că pot fi folosite logo-urile brandurilor (acum apar doar numele, ca text)
-- [ ] Formular: acum deschide aplicația de email (`mailto:`). La hosting îl legăm la un serviciu de trimitere (Resend, Formspree sau un Route Handler).
+- [x] Formular legat la baza de date (Neon) + email de notificare opțional (Resend)
+- [ ] Domeniu verificat în Resend, ca notificările să plece de pe @ic-automatizari.ro
 - [ ] Politică de confidențialitate (GDPR) + link din formular
 - [ ] Hartă pe pagina de contact (după ce avem adresa)
 - [ ] Imagini Open Graph, favicon nou, `sitemap.ts` / `robots.ts`
@@ -139,4 +165,5 @@ Secțiunea „Cum lucrăm” și textele scurte de pe carduri sunt **provizorii*
 - `v1`: prima versiune a redesign-ului
 - `v2_animatie3d`: v1 + brațul robotic 3D în hero
 - `v3`: pagina de start ca poveste 3D la scroll, cu robot procedural (backup)
-- `v4_mitsubishi`: v3 cu robotul real Mitsubishi RV-7FRL (lucrul curent)
+- `v4_mitsubishi`: v3 cu robotul real Mitsubishi RV-7FRL
+- `v5_bd`: formularul de contact legat la baza de date Neon (lucrul curent)
