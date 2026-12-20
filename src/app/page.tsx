@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CircuitBackground } from "@/components/circuit-background";
+import { HeroRobot } from "@/components/hero-robot";
 import { Counter, Marquee, Reveal, Stagger, StaggerItem, TiltCard, WordsReveal } from "@/components/motion";
 import { CtaBanner, SectionHeading } from "@/components/sections";
 import { icons } from "@/components/icons";
@@ -32,46 +33,50 @@ export default async function Home() {
       {/* HERO */}
       <section className="relative flex min-h-[92svh] items-center overflow-hidden pt-28 pb-16">
         <CircuitBackground />
-        <div className="pointer-events-none relative mx-auto w-full max-w-6xl px-6">
-          <Reveal y={10}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 font-mono text-xs text-muted backdrop-blur">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+        <div className="pointer-events-none relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-4 px-6 lg:grid-cols-[1.05fr_1fr]">
+          <div className="relative z-10">
+            <Reveal y={10}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 font-mono text-xs text-muted backdrop-blur">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+                </span>
+                Sibiu · din {site.since}
               </span>
-              Sibiu · din {site.since}
-            </span>
-          </Reveal>
+            </Reveal>
 
-          <h1 className="mt-7 max-w-4xl text-5xl leading-[1.02] font-semibold tracking-tight text-balance sm:text-7xl">
-            <WordsReveal
-              text="Integrare și consultanță în automatizări industriale"
-              highlight={["automatizări", "industriale"]}
-              delay={0.15}
-            />
-          </h1>
+            <h1 className="mt-7 max-w-3xl text-5xl leading-[1.02] font-semibold tracking-tight text-balance sm:text-6xl xl:text-7xl">
+              <WordsReveal
+                text="Integrare și consultanță în automatizări industriale"
+                highlight={["automatizări", "industriale"]}
+                delay={0.15}
+              />
+            </h1>
 
-          <Reveal delay={0.7}>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{site.slogan}</p>
-          </Reveal>
+            <Reveal delay={0.7}>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{site.slogan}</p>
+            </Reveal>
 
-          <Reveal delay={0.85}>
-            <div className="pointer-events-auto mt-10 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-medium text-black transition hover:bg-accent-soft"
-              >
-                Cere o ofertă
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/servicii"
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface/60 px-6 py-3.5 font-medium backdrop-blur transition hover:border-white/20"
-              >
-                Vezi serviciile
-              </Link>
-            </div>
-          </Reveal>
+            <Reveal delay={0.85}>
+              <div className="pointer-events-auto mt-10 flex flex-wrap gap-3">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-medium text-white transition hover:bg-accent-soft"
+                >
+                  Cere o ofertă
+                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  href="/servicii"
+                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface/60 px-6 py-3.5 font-medium backdrop-blur transition hover:border-white/20"
+                >
+                  Vezi serviciile
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+
+          <HeroRobot className="relative -mx-6 h-[380px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_50%,black_55%,transparent)] sm:h-[460px] lg:mx-0 lg:-mr-28 lg:h-[680px]" />
         </div>
       </section>
 

@@ -1,11 +1,52 @@
-/** Logo provizoriu (monogramă IC) până primim logo-ul oficial în format vectorial. */
-export function Logo({ size = 30 }: { size?: number }) {
+/**
+ * Logo ICA, refăcut ca SVG după logo-ul oficial (public/brand/ica-logo.png).
+ * „I” și „A” argintii, „C” roșu, linia roșu-alb-roșu dedesubt.
+ */
+const RED = "#e31b23";
+const SILVER = "#d2d4d9";
+
+export function Logo({
+  height = 26,
+  underline = true,
+  className,
+}: {
+  height?: number;
+  underline?: boolean;
+  className?: string;
+}) {
+  const vbH = underline ? 194 : 160;
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0">
-      <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0d1117" stroke="#ff7a1a" strokeOpacity="0.6" />
-      <path d="M10 9v14" stroke="#ff7a1a" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M23 11.5a6 6 0 1 0 0 9" stroke="#e8edf3" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-      <circle cx="23" cy="11.5" r="1.6" fill="#38e1ff" />
+    <svg
+      viewBox={`0 0 476 ${vbH}`}
+      height={height}
+      width={(height * 476) / vbH}
+      role="img"
+      aria-label="ICA – I.C. Automatizări"
+      className={`shrink-0 ${className ?? ""}`}
+    >
+      {/* I */}
+      <rect x="0" y="0" width="40" height="160" rx="2" fill={SILVER} />
+      {/* C */}
+      <path
+        fill={RED}
+        d="M244 0H118a44 44 0 0 0-44 44v72a44 44 0 0 0 44 44h126v-35H132a12 12 0 0 1-12-12V47a12 12 0 0 1 12-12h112z"
+      />
+      {/* A */}
+      <path
+        fill={SILVER}
+        stroke={SILVER}
+        strokeWidth="4"
+        strokeLinejoin="round"
+        fillRule="evenodd"
+        d="M264 158 350 2h36l86 156h-41l-19-31h-87l-16 31zM368 46l29 54h-57z"
+      />
+      {underline && (
+        <>
+          <rect x="0" y="186" width="156" height="5" fill={RED} />
+          <rect x="156" y="186" width="162" height="5" fill={SILVER} />
+          <rect x="318" y="186" width="156" height="5" fill={RED} />
+        </>
+      )}
     </svg>
   );
 }

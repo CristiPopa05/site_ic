@@ -140,7 +140,7 @@ export function TiltCard({ children, className }: { children: React.ReactNode; c
   const glowY = useTransform(springY, (v) => `${v * 100}%`);
   const glow = useTransform(
     [glowX, glowY],
-    ([gx, gy]) => `radial-gradient(420px circle at ${gx} ${gy}, rgb(255 122 26 / 0.14), transparent 60%)`,
+    ([gx, gy]) => `radial-gradient(420px circle at ${gx} ${gy}, rgb(227 27 35 / 0.16), transparent 60%)`,
   );
 
   return (

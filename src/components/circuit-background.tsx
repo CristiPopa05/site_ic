@@ -23,7 +23,7 @@ export function CircuitBackground() {
   const my = useMotionValue(200);
   const sx = useSpring(mx, { stiffness: 80, damping: 20 });
   const sy = useSpring(my, { stiffness: 80, damping: 20 });
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgb(255 122 26 / 0.13), transparent 70%)`;
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgb(227 27 35 / 0.16), transparent 70%)`;
 
   return (
     <div
@@ -45,9 +45,9 @@ export function CircuitBackground() {
       >
         <defs>
           <linearGradient id="trace" x1="0" x2="1">
-            <stop offset="0%" stopColor="#38e1ff" stopOpacity="0" />
-            <stop offset="50%" stopColor="#38e1ff" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#ff7a1a" stopOpacity="0" />
+            <stop offset="0%" stopColor="#d2d4d9" stopOpacity="0" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#e31b23" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -88,8 +88,8 @@ export function CircuitBackground() {
             cx={cx}
             cy={cy}
             r="3"
-            fill="#0d1117"
-            stroke={i % 3 === 0 ? "#ff7a1a" : "#38e1ff"}
+            fill="#111317"
+            stroke={i % 3 === 0 ? "#e31b23" : "#d2d4d9"}
             strokeWidth="1.4"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: [0, 1, 0.5, 1] }}

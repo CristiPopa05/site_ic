@@ -8,12 +8,12 @@ export function Footer() {
     <footer className="relative border-t border-line bg-surface/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <Logo />
-            <span className="font-semibold">{site.legalName}</span>
-          </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            {site.tagline}. Pe piață din {site.since}.
+          <Logo height={44} />
+          <p className="mt-4 max-w-xs text-xs leading-relaxed font-medium tracking-[0.12em] text-signal uppercase">
+            {site.tagline}
+          </p>
+          <p className="mt-4 text-sm text-muted">
+            {site.legalName} · Sibiu · din {site.since}
           </p>
         </div>
 

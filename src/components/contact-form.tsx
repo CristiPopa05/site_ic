@@ -78,7 +78,7 @@ export function ContactForm() {
               />
             </label>
             <label className="flex items-start gap-3 text-sm text-muted sm:col-span-2">
-              <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-[#ff7a1a]" />
+              <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-accent" />
               {/* TODO: link către politica de confidențialitate după ce există. */}
               Sunt de acord ca datele mele să fie folosite pentru a primi un răspuns la această solicitare.
             </label>
@@ -86,7 +86,7 @@ export function ContactForm() {
               type="submit"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-medium text-black sm:col-span-2 sm:justify-self-start"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-medium text-white sm:col-span-2 sm:justify-self-start"
             >
               Trimite mesajul
               <Send size={16} />

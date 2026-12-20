@@ -24,14 +24,13 @@ export function Header() {
         animate={{
           y: 0,
           opacity: 1,
-          backgroundColor: scrolled ? "rgb(13 17 23 / 0.78)" : "rgb(13 17 23 / 0)",
-          borderColor: scrolled ? "rgb(29 38 51 / 1)" : "rgb(29 38 51 / 0)",
+          backgroundColor: scrolled ? "rgb(17 19 23 / 0.8)" : "rgb(17 19 23 / 0)",
+          borderColor: scrolled ? "rgb(38 42 49 / 1)" : "rgb(38 42 49 / 0)",
         }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Logo />
-          <span className="text-sm font-semibold tracking-tight">{site.name}</span>
+        <Link href="/" className="flex items-center py-1" aria-label={`${site.name} – Acasă`} onClick={() => setOpen(false)}>
+          <Logo height={26} />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -60,7 +59,7 @@ export function Header() {
 
         <Link
           href="/contact"
-          className="hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-black transition hover:bg-accent-soft md:inline-block"
+          className="hidden rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-soft md:inline-block"
         >
           Cere o ofertă
         </Link>

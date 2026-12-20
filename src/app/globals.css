@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #07090d;
-  --color-surface: #0d1117;
-  --color-surface-2: #131a23;
-  --color-line: #1d2633;
-  --color-muted: #8b97a8;
-  --color-fg: #e8edf3;
-  --color-accent: #ff7a1a;
-  --color-accent-soft: #ffb37a;
-  --color-signal: #38e1ff;
+  --color-bg: #0a0b0d;
+  --color-surface: #111317;
+  --color-surface-2: #181b20;
+  --color-line: #262a31;
+  --color-muted: #9ba0a8;
+  --color-fg: #f1f2f4;
+  --color-accent: #e31b23; /* roșul din logo */
+  --color-accent-soft: #f0484e;
+  --color-signal: #d2d4d9; /* argintiul din logo */
 }
 
 @theme inline {
@@ -29,7 +29,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #000;
+  color: #fff;
 }
 
 /* Grilă fină de „schemă tehnică” pentru fundaluri. */

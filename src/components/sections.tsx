@@ -67,7 +67,7 @@ export function CtaBanner() {
             </div>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-medium text-black transition hover:bg-accent-soft"
+              className="group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 font-medium text-white transition hover:bg-accent-soft"
             >
               Contactați-ne
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />

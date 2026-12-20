@@ -12,6 +12,7 @@ Redesign complet pentru [ic-automatizari.ro](https://www.ic-automatizari.ro/), s
 | [Tailwind CSS 4](https://tailwindcss.com) | Stilizare |
 | [Motion](https://motion.dev) (fostul Framer Motion), import din `motion/react` | Animații |
 | [lucide-react](https://lucide.dev) | Iconițe |
+| [Three.js](https://threejs.org) + React Three Fiber + drei | Brațul robotic 3D din hero |
 
 ## Pornire
 
@@ -62,9 +63,31 @@ src/
 - **Branduri:** o bandă care derulează la infinit.
 - **Accesibilitate:** `MotionConfig reducedMotion="user"` oprește animațiile pentru cine are „reduce motion” activat în sistem.
 
+## Brațul robotic 3D (branch `v2_animatie3d`)
+
+Hero-ul de pe Acasă conține un braț robotic industrial 3D, randat în browser cu **Three.js**, prin [React Three Fiber](https://r3f.docs.pmnd.rs) și [drei](https://drei.docs.pmnd.rs).
+
+- **Model:** construit din forme simple direct în cod, fără model descărcat, deci fără probleme de licență și fără fișiere grele.
+- **Animație:** brațul ia o cutie de pe o bandă transportoare, o mută pe cealaltă și revine, în buclă. Mișcarea folosește cinematică inversă: pentru fiecare cadru se calculează unde trebuie să fie cleștele, iar unghiurile încheieturilor rezultă din geometrie.
+- **Interacțiune:** scena se rotește ușor după mouse și se întoarce când derulezi pagina.
+- **Performanță:** Three.js se încarcă separat, după restul paginii, și numai în browser. Randarea se oprește când hero-ul iese din ecran. Cu „reduce motion” activat, brațul stă nemișcat.
+- **Fișiere:** [`components/three/robot-arm-scene.tsx`](src/components/three/robot-arm-scene.tsx) (scena, traiectoria, IK) și [`components/hero-robot.tsx`](src/components/hero-robot.tsx) (încărcarea scenei).
+- **Ajustări rapide:** constantele din capul fișierului scenei: dimensiunile brațului (`L1`, `L2`), pozițiile benzilor (`PICK_YAW`, `PLACE_YAW`), traiectoria (`KEYFRAMES`), unghiul scenei (`BASE_ROT`) și camera.
+
 ## Design
 
-Temă închisă, industrială: fundal aproape negru, grilă de schemă tehnică, accent portocaliu (`#ff7a1a`) și cyan pentru „semnale” (`#38e1ff`). Fontul e Geist, iar etichetele tehnice folosesc Geist Mono. Culorile sunt definite în [`src/app/globals.css`](src/app/globals.css).
+Culorile vin din logo-ul ICA: **negru, roșu și alb**.
+
+| Token | Culoare | Unde |
+| --- | --- | --- |
+| `bg` | `#0a0b0d` | fundal |
+| `accent` | `#e31b23` | roșul din „C”: butoane, titluri evidențiate, linii |
+| `signal` | `#d2d4d9` | argintiul din „I” și „A”: detalii, iconițe |
+| `fg` / `muted` | `#f1f2f4` / `#9ba0a8` | text |
+
+Toate sunt definite în [`src/app/globals.css`](src/app/globals.css). Fontul e Geist, iar etichetele tehnice folosesc Geist Mono. Brațul robotic folosește aceleași culori: corp alb, turelă și clește roșii, articulații negre.
+
+**Logo:** [`components/logo.tsx`](src/components/logo.tsx) e logo-ul ICA refăcut ca SVG, ca să fie clar la orice mărime. Originalul primit e în [`public/brand/ica-logo.png`](public/brand/ica-logo.png).
 
 ## Conținut: de unde vine
 
@@ -80,7 +103,7 @@ Secțiunea „Cum lucrăm” și textele scurte de pe carduri sunt **provizorii*
 
 ## De făcut / date lipsă
 
-- [ ] Logo oficial (SVG). Acum e o monogramă provizorie în `components/logo.tsx`.
+- [ ] Logo oficial în format vectorial (SVG/AI/PDF) de la firmă. Acum folosim o reconstrucție SVG după PNG.
 - [ ] Adresa completă, CUI, nr. Reg. Com., programul (în `site.ts`; apar automat pe site după ce le completezi)
 - [ ] Proiecte / clienți / poze reale din producție
 - [ ] Repere reale pentru timeline-ul de pe „Despre noi”
@@ -95,4 +118,5 @@ Secțiunea „Cum lucrăm” și textele scurte de pe carduri sunt **provizorii*
 ## Git
 
 - `main`: ramura principală
-- `v1`: prima versiune a redesign-ului (lucrul curent)
+- `v1`: prima versiune a redesign-ului
+- `v2_animatie3d`: v1 + brațul robotic 3D în hero (lucrul curent)
