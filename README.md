@@ -12,7 +12,8 @@ Redesign complet pentru [ic-automatizari.ro](https://www.ic-automatizari.ro/), s
 | [Tailwind CSS 4](https://tailwindcss.com) | Stilizare |
 | [Motion](https://motion.dev) (fostul Framer Motion), import din `motion/react` | Animații |
 | [lucide-react](https://lucide.dev) | Iconițe |
-| [Three.js](https://threejs.org) + React Three Fiber + drei | Brațul robotic 3D din hero |
+| [Three.js](https://threejs.org) + React Three Fiber + drei + postprocessing | Robotul industrial 3D de pe Acasă |
+| [Lenis](https://lenis.darkroom.engineering) | Scroll fin |
 
 ## Pornire
 
@@ -27,7 +28,7 @@ npm run lint
 
 | Rută | Pagină | Conținut |
 | --- | --- | --- |
-| `/` | Acasă | Hero cu circuit animat, cifre, servicii, branduri, cum lucrăm |
+| `/` | Acasă | Povestea 3D cu robotul, secțiunea albă, logo-ul animat, cifre, branduri, cum lucrăm |
 | `/despre` | Despre noi | Istoric, ce ne definește, branduri |
 | `/servicii` | Servicii | 4 servicii + categoriile de echipamente |
 | `/contact` | Contact | Date de contact + formular |
@@ -63,16 +64,28 @@ src/
 - **Branduri:** o bandă care derulează la infinit.
 - **Accesibilitate:** `MotionConfig reducedMotion="user"` oprește animațiile pentru cine are „reduce motion” activat în sistem.
 
-## Brațul robotic 3D (branch `v2_animatie3d`)
+## Pagina de start: povestea 3D (branch `v3`)
 
-Hero-ul de pe Acasă conține un braț robotic industrial 3D, randat în browser cu **Three.js**, prin [React Three Fiber](https://r3f.docs.pmnd.rs) și [drei](https://drei.docs.pmnd.rs).
+Pagina de start funcționează ca o poveste care avansează la scroll, inspirată de site-urile de tip „scrollytelling”:
 
-- **Model:** construit din forme simple direct în cod, fără model descărcat, deci fără probleme de licență și fără fișiere grele.
-- **Animație:** brațul ia o cutie de pe o bandă transportoare, o mută pe cealaltă și revine, în buclă. Mișcarea folosește cinematică inversă: pentru fiecare cadru se calculează unde trebuie să fie cleștele, iar unghiurile încheieturilor rezultă din geometrie.
-- **Interacțiune:** scena se rotește ușor după mouse și se întoarce când derulezi pagina.
-- **Performanță:** Three.js se încarcă separat, după restul paginii, și numai în browser. Randarea se oprește când hero-ul iese din ecran. Cu „reduce motion” activat, brațul stă nemișcat.
-- **Fișiere:** [`components/three/robot-arm-scene.tsx`](src/components/three/robot-arm-scene.tsx) (scena, traiectoria, IK) și [`components/hero-robot.tsx`](src/components/hero-robot.tsx) (încărcarea scenei).
-- **Ajustări rapide:** constantele din capul fișierului scenei: dimensiunile brațului (`L1`, `L2`), pozițiile benzilor (`PICK_YAW`, `PLACE_YAW`), traiectoria (`KEYFRAMES`), unghiul scenei (`BASE_ROT`) și camera.
+1. **Robotul ca schemă tehnică.** Un robot industrial cu 6 axe, desenat doar din linii.
+2. **Scanarea.** Un inel roșu urcă pe robot și îl transformă din schemă în robot real: „De la schemă… la producție.”
+3. **Serviciile, pe rând.** Robotul ia o piesă, o ridică, o întoarce spre cameră și o așază pe cealaltă masă. La fiecare pas apare unul dintre cele 4 servicii.
+4. **Secțiunea albă.** Textul se aprinde cuvânt cu cuvânt.
+5. **Logo-ul.** Literele I-C-A zboară din colțuri și se adună în logo.
+6. **Restul paginii.** Cifre, branduri, cum lucrăm, contact.
+
+**Cum e făcut:**
+
+- **Robotul:** e construit procedural, adică din geometrie generată în cod, în [`three/industrial-robot.tsx`](src/components/three/industrial-robot.tsx). Articulațiile J1–J6 sunt calculate prin cinematică inversă: îi dai poziția sculei, iar codul calculează unghiurile.
+  - *Efectul schemă → real:* fiecare piesă are o versiune solidă și una din contururi, tăiate de același plan orizontal (clipping planes).
+- **Scena:** e în [`three/story-scene.tsx`](src/components/three/story-scene.tsx).
+  - *Imagine:* lumini de studio, podea lucioasă cu reflexii, umbre și efecte de imagine (bloom, granulație, vignetă).
+  - *Traiectoria:* poziția robotului (`POSES`) și camera (`CAMERA`) sunt definite în funcție de progresul scroll-ului.
+- **Textele de peste scenă:** sunt în [`home/robot-story.tsx`](src/components/home/robot-story.tsx). Secțiunea are 700vh, iar scena rămâne fixată pe ecran cât derulezi.
+- **Scroll fin:** [Lenis](https://lenis.darkroom.engineering), în [`smooth-scroll.tsx`](src/components/smooth-scroll.tsx).
+- **Test vizual:** în `npm run dev`, adaugă `?story=0.45` la URL ca să fixezi povestea în acel punct.
+- **Model 3D real:** dacă primim modelul CAD oficial (de exemplu un Mitsubishi RV) în format GLB, îl punem în locul pieselor procedurale. Articulațiile și animația rămân aceleași.
 
 ## Design
 
@@ -85,7 +98,7 @@ Culorile vin din logo-ul ICA: **negru, roșu și alb**.
 | `signal` | `#d2d4d9` | argintiul din „I” și „A”: detalii, iconițe |
 | `fg` / `muted` | `#f1f2f4` / `#9ba0a8` | text |
 
-Toate sunt definite în [`src/app/globals.css`](src/app/globals.css). Fontul e Geist, iar etichetele tehnice folosesc Geist Mono. Brațul robotic folosește aceleași culori: corp alb, turelă și clește roșii, articulații negre.
+Toate sunt definite în [`src/app/globals.css`](src/app/globals.css). Fontul e Geist, iar etichetele tehnice folosesc Geist Mono. Robotul folosește aceleași culori: vopsea albă, accente roșii, carcase de motor grafit.
 
 **Logo:** [`components/logo.tsx`](src/components/logo.tsx) e logo-ul ICA refăcut ca SVG, ca să fie clar la orice mărime. Originalul primit e în [`public/brand/ica-logo.png`](public/brand/ica-logo.png).
 
@@ -119,4 +132,5 @@ Secțiunea „Cum lucrăm” și textele scurte de pe carduri sunt **provizorii*
 
 - `main`: ramura principală
 - `v1`: prima versiune a redesign-ului
-- `v2_animatie3d`: v1 + brațul robotic 3D în hero (lucrul curent)
+- `v2_animatie3d`: v1 + brațul robotic 3D în hero
+- `v3`: pagina de start ca poveste 3D la scroll (lucrul curent)
